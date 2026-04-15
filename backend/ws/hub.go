@@ -61,10 +61,8 @@ func (h *Hub) Run() {
 		case <-ticker.C:
 			// Broadcast state to all clients
 			state := h.gameState.GetStateSnapshot()
-			stateMsg, err := json.Marshal(map[string]interface{}{
-				"type":    "state_update",
-				"players": state,
-			})
+			state["type"] = "state_update"
+			stateMsg, err := json.Marshal(state)
 			if err == nil {
 				h.broadcastMessage(stateMsg)
 			}

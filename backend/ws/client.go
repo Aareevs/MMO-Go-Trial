@@ -34,9 +34,8 @@ type Client struct {
 }
 
 type ClientMessage struct {
-	Type string  `json:"type"`
-	Dx   float64 `json:"dx,omitempty"`
-	Dy   float64 `json:"dy,omitempty"`
+	Type  string  `json:"type"`
+	Angle float64 `json:"angle,omitempty"`
 }
 
 func (c *Client) readPump() {
@@ -59,8 +58,8 @@ func (c *Client) readPump() {
 
 		var msg ClientMessage
 		if err := json.Unmarshal(message, &msg); err == nil {
-			if msg.Type == "move" {
-				c.hub.gameState.MovePlayer(c.id, msg.Dx, msg.Dy)
+			if msg.Type == "steer" {
+				c.hub.gameState.SteerPlayer(c.id, msg.Angle)
 			}
 		}
 	}
